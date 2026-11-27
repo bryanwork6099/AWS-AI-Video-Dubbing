@@ -6,13 +6,29 @@ An AWS-powered web application that transforms **English MP4 videos into Japanes
 
 ## Demo
 
-**Application:** Add your deployed application URL here, if it is publicly accessible.
+**Application:** [Add your publicly accessible application URL here]
 
-**Screenshots:** See [`docs/screenshots/`](docs/screenshots/) for the recommended screenshot set. Add genuine screenshots from your running application before publishing this section.
+**Demo workflow:** Upload an English MP4 video, monitor the processing status, and watch or download the completed Japanese-dubbed video.
 
-| Application interface | Processing status | Completed result |
-|---|---|---|
-| `docs/screenshots/01-upload-screen.png` | `docs/screenshots/02-processing-status.png` | `docs/screenshots/03-completed-result.png` |
+## Application Screenshots
+
+### 1. Upload Screen
+
+Select and upload an English MP4 video through the web interface.
+
+![AWS AI Video Dubbing - Upload Screen](docs/screenshots/01-upload-screen.png)
+
+### 2. Processing Status
+
+Monitor the video processing workflow while the AWS services perform transcription, translation, speech generation, and video assembly.
+
+![AWS AI Video Dubbing - Processing Status](docs/screenshots/02-processing-status.png)
+
+### 3. Completed Result
+
+View the completed Japanese-dubbed video and access the translated content and download functionality.
+
+![AWS AI Video Dubbing - Completed Result](docs/screenshots/03-completed-result.png)
 
 ## What it does
 
@@ -32,7 +48,7 @@ The current application flow is configured for **English-to-Japanese** dubbing a
 
 ![AWS AI Video Dubbing architecture](docs/architecture.svg)
 
-The editable Mermaid source is available at [`docs/architecture.mmd`](docs/architecture.mmd).
+The editable Mermaid source is available at [docs/architecture.mmd](docs/architecture.mmd).
 
 ### Processing flow
 
@@ -94,6 +110,9 @@ The editable Mermaid source is available at [`docs/architecture.mmd`](docs/archi
 │   ├── architecture.mmd
 │   ├── architecture.svg
 │   └── screenshots/
+│       ├── 01-upload-screen.png
+│       ├── 02-processing-status.png
+│       └── 03-completed-result.png
 ├── *-policy.json
 ├── validator-task-definition.json
 ├── api-cors.json
@@ -222,5 +241,5 @@ No license is currently included. Add a license file if you intend to grant othe
 
 ## Author
 
-**Bryan**
+**Bryan**  
 GitHub: [@bryanwork6099](https://github.com/bryanwork6099)
