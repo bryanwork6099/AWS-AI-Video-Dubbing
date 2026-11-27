@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+  <style>
+    .bg{fill:#f8fafc} .title{font:700 34px Arial,sans-serif;fill:#0f172a}
+    .subtitle{font:16px Arial,sans-serif;fill:#475569}
+    .group{fill:#eef2ff;stroke:#c7d2fe;stroke-width:2;rx:20}
+    .box{fill:#fff;stroke:#94a3b8;stroke-width:2;rx:14}
+    .aws{fill:#fff7ed;stroke:#fb923c;stroke-width:2;rx:14}
+    .store{fill:#eff6ff;stroke:#60a5fa;stroke-width:2;rx:14}
+    .service{font:700 18px Arial,sans-serif;fill:#0f172a;text-anchor:middle}
+    .detail{font:14px Arial,sans-serif;fill:#475569;text-anchor:middle}
+    .groupTitle{font:700 17px Arial,sans-serif;fill:#3730a3}
+    .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    .dash{stroke:#64748b;stroke-width:2.5;stroke-dasharray:8 7;fill:none;marker-end:url(#arrow)}
+    .label{font:13px Arial,sans-serif;fill:#334155}
+    .note{font:13px Arial,sans-serif;fill:#7c2d12}
+  </style>
+</defs>
+<rect class="bg" width="100%" height="100%"/>
+<text x="70" y="65" class="title">AWS AI Video Dubbing — System Architecture</text>
+<text x="70" y="95" class="subtitle">English MP4 input → Japanese translation and neural speech → dubbed MP4 output</text>
+
+<rect x="45" y="130" width="1710" height="170" class="group"/>
+<text x="70" y="160" class="groupTitle">1 · User interface and API</text>
+<rect x="45" y="335" width="1710" height="185" class="group"/>
+<text x="70" y="365" class="groupTitle">2 · Upload and validation</text>
+<rect x="45" y="555" width="1710" height="245" class="group"/>
+<text x="70" y="585" class="groupTitle">3 · Transcription, translation and speech generation</text>
+<rect x="45" y="835" width="1710" height="205" class="group"/>
+<text x="70" y="865" class="groupTitle">4 · Video assembly and delivery</text>
+<rect x="100" y="185" width="260" height="85" class="box"/>
+<text x="230.0" y="219" class="service">User / Browser</text>
+<text x="230.0" y="244" class="detail">Select MP4 · View status</text>
+<rect x="480" y="185" width="300" height="85" class="box"/>
+<text x="630.0" y="219" class="service">React + Vite</text>
+<text x="630.0" y="244" class="detail">Upload UI · Progress · Player</text>
+<rect x="900" y="185" width="280" height="85" class="aws"/>
+<text x="1040.0" y="219" class="service">API Gateway</text>
+<text x="1040.0" y="244" class="detail">HTTP API routes</text>
+<rect x="1300" y="185" width="330" height="85" class="aws"/>
+<text x="1465.0" y="219" class="service">Web API Lambda</text>
+<text x="1465.0" y="244" class="detail">Job creation · Presigned URL</text>
+<path d="M360,227 L480,227" class="arrow"/>
+<path d="M780,227 L900,227" class="arrow"/>
+<path d="M1180,227 L1300,227" class="arrow"/>
+<rect x="100" y="405" width="300" height="85" class="store"/>
+<text x="250.0" y="439" class="service">Amazon S3</text>
+<text x="250.0" y="464" class="detail">incoming/ · raw/</text>
+<rect x="535" y="405" width="300" height="85" class="aws"/>
+<text x="685.0" y="439" class="service">ECS Fargate Validator</text>
+<text x="685.0" y="464" class="detail">MP4 validation · copy to raw/</text>
+<rect x="970" y="405" width="270" height="85" class="store"/>
+<text x="1105.0" y="439" class="service">Amazon DynamoDB</text>
+<text x="1105.0" y="464" class="detail">Job state · metadata</text>
+<rect x="1390" y="405" width="270" height="85" class="aws"/>
+<text x="1525.0" y="439" class="service">Amazon ECR</text>
+<text x="1525.0" y="464" class="detail">Validator image</text>
+<path d="M400,447 L535,447" class="arrow"/>
+<text x="467.5" y="439.0" class="label" text-anchor="middle">uploaded MP4</text>
+<path d="M835,447 L970,447" class="arrow"/>
+<text x="902.5" y="439.0" class="label" text-anchor="middle">status</text>
+<path d="M1390,447 L835,447" class="dash"/>
+<text x="1112.5" y="439.0" class="label" text-anchor="middle">container image</text>
+<rect x="90" y="635" width="260" height="95" class="aws"/>
+<text x="220.0" y="669" class="service">Amazon Transcribe</text>
+<text x="220.0" y="694" class="detail">Speech-to-text · language ID</text>
+<rect x="440" y="635" width="250" height="95" class="box"/>
+<text x="565.0" y="669" class="service">Amazon EventBridge</text>
+<text x="565.0" y="694" class="detail">Transcription completed</text>
+<rect x="780" y="635" width="260" height="95" class="aws"/>
+<text x="910.0" y="669" class="service">Processing Lambda</text>
+<text x="910.0" y="694" class="detail">Orchestrates AI stages</text>
+<rect x="1130" y="605" width="240" height="85" class="aws"/>
+<text x="1250.0" y="639" class="service">Amazon Bedrock</text>
+<text x="1250.0" y="664" class="detail">English → Japanese</text>
+<rect x="1130" y="710" width="240" height="85" class="aws"/>
+<text x="1250.0" y="744" class="service">Amazon Polly</text>
+<text x="1250.0" y="769" class="detail">Japanese neural MP3</text>
+<rect x="1480" y="635" width="220" height="95" class="store"/>
+<text x="1590.0" y="669" class="service">Amazon S3</text>
+<text x="1590.0" y="694" class="detail">transcripts/ · translated/ · audio/</text>
+<path d="M350,680 L440,680" class="dash"/>
+<text x="395.0" y="672.0" class="label" text-anchor="middle">completion event</text>
+<path d="M690,680 L780,680" class="arrow"/>
+<path d="M1040,660 L1130,647" class="arrow"/>
+<text x="1085.0" y="645.5" class="label" text-anchor="middle">translate</text>
+<path d="M1040,705 L1130,752" class="arrow"/>
+<text x="1085.0" y="720.5" class="label" text-anchor="middle">synthesize</text>
+<path d="M1370,647 L1480,670" class="arrow"/>
+<text x="1425.0" y="650.5" class="label" text-anchor="middle">text</text>
+<path d="M1370,752 L1480,700" class="arrow"/>
+<text x="1425.0" y="718.0" class="label" text-anchor="middle">audio</text>
+<path d="M235,490 L220,635" class="dash"/>
+<text x="227.5" y="554.5" class="label" text-anchor="middle">validated source / transcription orchestration</text>
+<rect x="100" y="900" width="300" height="95" class="store"/>
+<text x="250.0" y="934" class="service">Amazon S3</text>
+<text x="250.0" y="959" class="detail">raw/ source + finished/ output</text>
+<rect x="535" y="900" width="300" height="95" class="aws"/>
+<text x="685.0" y="934" class="service">ECS Fargate FFmpeg</text>
+<text x="685.0" y="959" class="detail">Combine source video + Japanese audio</text>
+<rect x="970" y="900" width="270" height="95" class="aws"/>
+<text x="1105.0" y="934" class="service">Amazon ECR</text>
+<text x="1105.0" y="959" class="detail">FFmpeg processor image</text>
+<rect x="1390" y="900" width="270" height="95" class="box"/>
+<text x="1525.0" y="934" class="service">Frontend result</text>
+<text x="1525.0" y="959" class="detail">Playback · translation · download</text>
+<path d="M400,947 L535,947" class="arrow"/>
+<text x="467.5" y="939.0" class="label" text-anchor="middle">source MP4</text>
+<path d="M835,947 L970,947" class="dash"/>
+<text x="902.5" y="939.0" class="label" text-anchor="middle">container image</text>
+<path d="M535,980 L400,980" class="arrow"/>
+<text x="468" y="972" class="label" text-anchor="middle">finished MP4 to S3</text>
+<path d="M400,905 L425,875 L1360,875 L1390,905" class="arrow"/>
+<text x="900" y="867" class="label" text-anchor="middle">presigned playback / download URL</text>
+<path d="M1480,730 L685,900" class="dash"/>
+<text x="1082.5" y="807.0" class="label" text-anchor="middle">Japanese audio from S3</text>
+<path d="M1110,490 L1110,900" class="dash"/>
+<text x="1110.0" y="687.0" class="label" text-anchor="middle">job status</text>
+<text x="70" y="1090" class="subtitle">Observability: Amazon CloudWatch Logs · Access control: IAM roles and least-privilege policies</text>
+<text x="70" y="1120" class="note">Dashed transcription trigger indicates AWS-side orchestration/configuration; deployment-specific event wiring is not fully represented in this repository.</text>
+</svg>

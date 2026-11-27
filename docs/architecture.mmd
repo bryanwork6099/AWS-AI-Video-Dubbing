@@ -1,0 +1,39 @@
+flowchart LR
+    U["User / Browser"] --> FE["React + Vite Frontend"]
+    FE -->|POST /jobs, status requests| APIGW["Amazon API Gateway"]
+    APIGW --> API["Web API Lambda"]
+    API -->|Create / update job| DDB[("Amazon DynamoDB<br/>Job records")]
+    API -->|Presigned upload URL| FE
+    FE -->|Direct MP4 upload| S3IN[("Amazon S3<br/>incoming/")]
+
+    API -->|Launch validation task| ECSVAL["Amazon ECS Fargate<br/>Video Validator"]
+    ECRVAL[("Amazon ECR<br/>Validator image")] -.-> ECSVAL
+    ECSVAL -->|Validate and copy accepted input| S3RAW[("Amazon S3<br/>raw/")]
+    ECSVAL -->|Update validation status| DDB
+
+    S3RAW -.->|Transcription job orchestration<br/>configured in AWS environment| TRANS["Amazon Transcribe"]
+    TRANS -->|Transcript + language identification| S3TX[("Amazon S3<br/>transcripts / metadata")]
+    TRANS -->|Transcription completed event| EB["Amazon EventBridge"]
+    EB --> PROC["Processing Lambda"]
+    PROC -->|Read transcript / metadata| S3TX
+    PROC -->|Translate English to Japanese| BR["Amazon Bedrock"]
+    BR -->|Japanese translation| PROC
+    PROC -->|Generate Japanese neural speech| POLLY["Amazon Polly"]
+    POLLY -->|MP3 audio| S3AUD[("Amazon S3<br/>audio/")]
+    PROC -->|Store translated text| S3TR[("Amazon S3<br/>translated/")]
+
+    PROC -->|Run FFmpeg task| ECSFF["Amazon ECS Fargate<br/>FFmpeg Processor"]
+    ECRFF[("Amazon ECR<br/>FFmpeg image")] -.-> ECSFF
+    S3RAW -->|Original MP4| ECSFF
+    S3AUD -->|Japanese audio| ECSFF
+    ECSFF -->|Finished dubbed MP4| S3OUT[("Amazon S3<br/>finished/")]
+    ECSFF -->|Processing result / status| DDB
+
+    API -->|Read job status and result links| DDB
+    API -->|Playback / download URL| FE
+    S3OUT -->|Presigned playback / download| FE
+
+    CW["Amazon CloudWatch Logs"] -.-> API
+    CW -.-> ECSVAL
+    CW -.-> PROC
+    CW -.-> ECSFF
