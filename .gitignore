@@ -1,0 +1,59 @@
+﻿# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+web-api-env.json
+*.pem
+*.key
+credentials*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node.js / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Generated media and test assets
+*.mp4
+*.mp3
+*.wav
+*.avi
+
+# AWS deployment packages and backups
+*.zip
+
+# Temporary test outputs
+*-test.json
+*-response.json
+*-overrides.json
+*-pattern.json
+*-targets.json
+
+# Operating system / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Development inspection and backup copies
+processing-lambda-fixed/
+processing-lambda-inspect/
+web-api-inspection/
+**/*.backup.*
+
+# Local test data and metadata
+*-test*.json
+*test*.json
+job-metadata*.json
+metadata-test.json
+processing-metadata-check.json
+
+# Generated audio segments
+audio_segments/

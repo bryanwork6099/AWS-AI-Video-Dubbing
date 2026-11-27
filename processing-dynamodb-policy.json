@@ -1,0 +1,13 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "UpdateVideoDubbingJobStatus",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-southeast-1:YOUR_AWS_ACCOUNT_ID:table/YOUR_DYNAMODB_TABLE_NAME"
+    }
+  ]
+}

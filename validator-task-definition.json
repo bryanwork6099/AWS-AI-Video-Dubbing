@@ -1,0 +1,40 @@
+{
+  "family": "aws-ai-video-dubbing-validator",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::YOUR_AWS_ACCOUNT_ID:role/VideoDubbing-ECS-Execution-Role",
+  "taskRoleArn": "arn:aws:iam::YOUR_AWS_ACCOUNT_ID:role/VideoDubbing-Validator-Task-Role",
+  "containerDefinitions": [
+    {
+      "name": "video-validator",
+      "image": "YOUR_AWS_ACCOUNT_ID.dkr.ecr.ap-southeast-1.amazonaws.com/aws-ai-video-dubbing-validator:v3",
+      "essential": true,
+      "environment": [
+        {
+          "name": "BUCKET_NAME",
+          "value": "YOUR_S3_BUCKET_NAME"
+        },
+        {
+          "name": "TABLE_NAME",
+          "value": "aws-ai-video-dubbing-jobs"
+        },
+        {
+          "name": "AWS_REGION",
+          "value": "ap-southeast-1"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/aws-ai-video-dubbing-validator",
+          "awslogs-region": "ap-southeast-1",
+          "awslogs-stream-prefix": "validator"
+        }
+      }
+    }
+  ]
+}

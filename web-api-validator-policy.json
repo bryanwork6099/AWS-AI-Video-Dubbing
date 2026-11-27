@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RunOnlyVideoValidatorTask",
+      "Effect": "Allow",
+      "Action": "ecs:RunTask",
+      "Resource": "arn:aws:ecs:ap-southeast-1:YOUR_AWS_ACCOUNT_ID:task-definition/aws-ai-video-dubbing-validator:1",
+      "Condition": {
+        "ArnEquals": {
+          "ecs:cluster": "arn:aws:ecs:ap-southeast-1:YOUR_AWS_ACCOUNT_ID:cluster/aws-ai-video-dubbing-cluster"
+        }
+      }
+    },
+    {
+      "Sid": "PassOnlyValidatorTaskRoles",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": [
+        "arn:aws:iam::YOUR_AWS_ACCOUNT_ID:role/VideoDubbing-ECS-Execution-Role",
+        "arn:aws:iam::YOUR_AWS_ACCOUNT_ID:role/VideoDubbing-Validator-Task-Role"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "ecs-tasks.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

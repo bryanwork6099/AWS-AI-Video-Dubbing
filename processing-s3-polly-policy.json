@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadTranscriptionFiles",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::YOUR_S3_BUCKET_NAME/transcripts/*"
+    },
+    {
+      "Sid": "WriteTranslationAndAudioFiles",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::YOUR_S3_BUCKET_NAME/translated/*",
+        "arn:aws:s3:::YOUR_S3_BUCKET_NAME/audio/*",
+        "arn:aws:s3:::YOUR_S3_BUCKET_NAME/transcripts/metadata/*"
+      ]
+    },
+    {
+      "Sid": "SynthesizeTranslatedSpeech",
+      "Effect": "Allow",
+      "Action": [
+        "polly:SynthesizeSpeech"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

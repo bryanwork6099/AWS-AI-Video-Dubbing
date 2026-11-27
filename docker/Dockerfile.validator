@@ -1,0 +1,25 @@
+FROM python:3.12-slim
+
+# Install FFmpeg and FFprobe
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends ffmpeg && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install AWS SDK dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application files
+COPY app/validate_video.py .
+COPY app/validation_worker.py .
+
+# Create non-root user
+RUN useradd --create-home --uid 10001 appuser && \
+    chown -R appuser:appuser /app
+
+USER 10001
+
+# Start AWS validation worker
+ENTRYPOINT ["python", "validation_worker.py"]
