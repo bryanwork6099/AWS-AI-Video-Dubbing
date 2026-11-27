@@ -10,6 +10,15 @@ An AWS-powered web application that transforms **English MP4 videos into Japanes
 
 **Demo workflow:** Upload an English MP4 video, monitor the processing status, and watch or download the completed Japanese-dubbed video.
 
+## Documentation
+
+Additional documentation is available to help understand and deploy this project.
+
+| Document | Description |
+|---|---|
+| [EXPLANATION.md](EXPLANATION.md) | Detailed explanation of the architecture, AWS services, application workflow, component responsibilities, and technical design decisions. |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Deployment prerequisites, AWS configuration, IAM permissions, ECS, Lambda, API Gateway, frontend deployment, verification, troubleshooting, and cleanup. |
+
 ## Application Screenshots
 
 ### 1. Upload Screen
@@ -112,7 +121,11 @@ The editable Mermaid source is available at [docs/architecture.mmd](docs/archite
 │   └── screenshots/
 │       ├── 01-upload-screen.png
 │       ├── 02-processing-status.png
-│       └── 03-completed-result.png
+│       ├── 03-completed-result.png
+│       └── README.md
+├── EXPLANATION.md
+├── DEPLOYMENT.md
+├── README.md
 ├── *-policy.json
 ├── validator-task-definition.json
 ├── api-cors.json
